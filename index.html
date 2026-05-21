@@ -3,8 +3,31 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./style.css" />
     <title>Rock-Paper_scissors</title>
   </head>
-  <body></body>
+  <body>
+    <header>
+      <h1 class="title">Welcome to Rock-Paper-Scissors</h1>
+      <h2 class="instruction">Make a choice below to start!</h2>
+    </header>
+    <ul class="selection">
+      <li><button type="button" class="rock">Rock</button></li>
+      <li><button type="button" class="paper">Paper</button></li>
+      <li><button type="button" class="scissors">Scissors</button></li>
+    </ul>
+    <div class="scores">
+      <div class="your-score">
+        <h3>You</h3>
+        <p>score:</p>
+        <span></span>
+      </div>
+      <div class="computer-score">
+        <h3>Computer</h3>
+        <p>score:</p>
+        <span></span>
+      </div>
+    </div>
+  </body>
   <script src="./script.js"></script>
 </html>
