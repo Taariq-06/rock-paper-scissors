@@ -35,6 +35,38 @@ header {
     padding-bottom: 1rem;
 }
 
+.play-area {
+    width: 750px;
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem;
+}
+
+.your-area, .computer-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+.you-tag {
+    font-size: 2.5rem;
+    color: #f0b674;
+}
+
+.computer-tag {
+    font-size: 2.5rem;
+    color: #d37306;
+}
+
+.choice {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.computer-area .choice {
+    color: #F1E2D1;
+}
+
 .selection {
     display: flex;
     list-style: none;

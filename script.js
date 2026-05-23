@@ -13,25 +13,17 @@ const getComputerChoice = () => {
   }
   return choice;
 };
-const getHumanChoice = () => {
-  let choice = "";
-  const getChoice = prompt("Enter your choice: 1.Rock 2.Paper 3.Scissors");
-  switch (getChoice) {
-    case "1":
-      console.log("You: Rock");
-      choice = "Rock";
-      break;
-    case "2":
-      console.log("You: Paper");
-      choice = "Paper";
-      break;
-    case "3":
-      console.log("You: Scissors");
-      choice = "Scissors";
-      break;
-    default:
-      console.log("Invalid choice");
-      break;
+const getHumanChoice = (getChoice) => {
+  let choice;
+  if (getChoice === 1) {
+    choice = "Rock";
+    console.log("Computer: Rock");
+  } else if (getChoice === 2) {
+    choice = "Paper";
+    console.log("Computer: Paper");
+  } else {
+    choice = "Scissors";
+    console.log("Computer: Scissors");
   }
   return choice;
 };
@@ -82,8 +74,35 @@ const playGame = () => {
         `;
     }
   };
-  for(let i = 0; i < 5; i++) {
+  for (let i = 0; i < 5; i++) {
     console.log(playRound(getHumanChoice(), getComputerChoice()));
-  } 
+  }
 };
-playGame();
+
+const selection = document.querySelector(".selection");
+const title = document.querySelector(".title");
+const instruction = document.querySelector(".instruction");
+
+selection.addEventListener("click", () => {
+  title.textContent = "GAME ON!";
+  instruction.textContent = "Round 1";
+
+  const outerDiv = document.createElement("div");
+  outerDiv.classList.add("play-area");
+
+  const innerDiv1 = document.createElement("div");
+  innerDiv1.classList.add("your-area");
+  const firstInnerH1 = document.createElement("h1");
+  firstInnerH1.classList.add("you-tag");
+  const firstInnerP1 = document.createElement("p");
+  firstInnerP1.classList.add("choice");
+  innerDiv1.appendChild(firstInnerH1);
+  innerDiv1.appendChild(firstInnerP1)
+
+  const innerDiv2 = document.createElement("div");
+  innerDiv2.classList.add("computer-area");
+  const secondInnerH1 = document.createElement("h1");
+  secondInnerH1.classList.add("computer-tag");
+  const secondInnerP1 = document.createElement("p");
+  secondInnerP1.classList.add("choice");
+});
