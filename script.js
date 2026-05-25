@@ -1,15 +1,20 @@
+const selection = document.querySelector(".selection");
+const title = document.querySelector(".title");
+const instruction = document.querySelector(".instruction");
+let humanScore = 0;
+let computerScore = 0;
+let round = 0;
+let isClicked = false;
+
 const getComputerChoice = () => {
   const num = Math.floor(Math.random() * (4 - 1) + 1);
   let choice = "";
   if (num === 1) {
     choice = "Rock";
-    console.log("Computer: Rock");
   } else if (num === 2) {
     choice = "Paper";
-    console.log("Computer: Paper");
   } else {
     choice = "Scissors";
-    console.log("Computer: Scissors");
   }
   return choice;
 };
@@ -17,51 +22,57 @@ const getHumanChoice = (getChoice) => {
   let choice;
   if (getChoice === 1) {
     choice = "Rock";
-    console.log("Computer: Rock");
   } else if (getChoice === 2) {
     choice = "Paper";
-    console.log("Computer: Paper");
   } else {
     choice = "Scissors";
-    console.log("Computer: Scissors");
   }
   return choice;
 };
-const playGame = () => {
-  let humanScore = 0;
-  let computerScore = 0;
-  const playRound = (humanChoice, computerChoice) => {
-    if (humanChoice === computerChoice) {
-      return `
+
+const playRound = (humanChoice, computerChoice) => {
+  const humanSelection = document.querySelector(".your-area p");
+  const computerSelection = document.querySelector(".computer-area p");
+
+  if (humanChoice === computerChoice) {
+    humanSelection.textContent = `${humanChoice}`;
+    computerSelection.textContent = `${computerChoice}`;
+    return `
         STALEMATE!
         Your Score: ${humanScore}
         Computer Score: ${computerScore}
         `;
-    }
-    if (humanChoice === "Paper" && computerChoice === "Rock") {
-      humanScore++;
-      return `
+  }
+  if (humanChoice === "Paper" && computerChoice === "Rock") {
+    humanSelection.textContent = `${humanChoice}`;
+    computerSelection.textContent = `${computerChoice}`;
+    humanScore++;
+    return `
         Paper beats Rock! You Win!
         Your Score: ${humanScore}
         Computer Score: ${computerScore}
         `;
-    } else if (humanChoice === "Rock" && computerChoice === "Scissors") {
-      humanScore++;
-      return `
+  } else if (humanChoice === "Rock" && computerChoice === "Scissors") {
+    humanSelection.textContent = `${humanChoice}`;
+    computerSelection.textContent = `${computerChoice}`;
+    humanScore++;
+    return `
         Rock beats Scissors! You Win!
         Your Score: ${humanScore}
         Computer Score: ${computerScore}
         `;
-    } else if (humanChoice === "Scissors" && computerChoice === "Paper") {
-      humanScore++;
-      return `
+  } else if (humanChoice === "Scissors" && computerChoice === "Paper") {
+    humanSelection.textContent = `${humanChoice}`;
+    computerSelection.textContent = `${computerChoice}`;
+    humanScore++;
+    return `
         Scissors beats Paper! You Win!
         Your Score: ${humanScore}
         Computer Score: ${computerScore}
         `;
-    } else {
-      computerScore++;
-      return `
+  } else {
+    computerScore++;
+    return `
         OH NO! It's ${
           computerChoice === "Paper"
             ? "Paper"
@@ -72,37 +83,111 @@ const playGame = () => {
         Your Score: ${humanScore}
         Computer Score: ${computerScore}
         `;
-    }
-  };
-  for (let i = 0; i < 5; i++) {
-    console.log(playRound(getHumanChoice(), getComputerChoice()));
   }
 };
 
-const selection = document.querySelector(".selection");
-const title = document.querySelector(".title");
-const instruction = document.querySelector(".instruction");
-
-selection.addEventListener("click", () => {
-  title.textContent = "GAME ON!";
-  instruction.textContent = "Round 1";
-
+const createPlayArea = () => {
   const outerDiv = document.createElement("div");
   outerDiv.classList.add("play-area");
 
   const innerDiv1 = document.createElement("div");
   innerDiv1.classList.add("your-area");
   const firstInnerH1 = document.createElement("h1");
+  firstInnerH1.textContent = "You:";
   firstInnerH1.classList.add("you-tag");
-  const firstInnerP1 = document.createElement("p");
-  firstInnerP1.classList.add("choice");
+  const firstInnerP = document.createElement("p");
+  firstInnerP.classList.add("choice");
   innerDiv1.appendChild(firstInnerH1);
-  innerDiv1.appendChild(firstInnerP1)
+  innerDiv1.appendChild(firstInnerP);
+
+  const timer = document.createElement("div");
+  timer.classList.add("timer");
+  const counter = document.createElement("h1");
+  timer.appendChild(counter);
 
   const innerDiv2 = document.createElement("div");
   innerDiv2.classList.add("computer-area");
   const secondInnerH1 = document.createElement("h1");
+  secondInnerH1.textContent = "Computer:";
   secondInnerH1.classList.add("computer-tag");
-  const secondInnerP1 = document.createElement("p");
-  secondInnerP1.classList.add("choice");
+  const secondInnerP = document.createElement("p");
+  secondInnerP.classList.add("choice");
+  innerDiv2.appendChild(secondInnerH1);
+  innerDiv2.appendChild(secondInnerP);
+
+  outerDiv.appendChild(innerDiv1);
+  outerDiv.appendChild(timer);
+  outerDiv.appendChild(innerDiv2);
+
+  document.querySelector("header").insertAdjacentElement("afterend", outerDiv);
+};
+const createScoreboard = () => {
+  const outerDiv = document.createElement("div");
+  outerDiv.classList.add("scores");
+
+  const innerDiv1 = document.createElement("div");
+  innerDiv1.classList.add("your-score");
+  const firstInnerH3 = document.createElement("h3");
+  firstInnerH3.textContent = "You";
+  const firstInnerP = document.createElement("p");
+  firstInnerP.textContent = "Score: ";
+  const firstSpan = document.createElement("span");
+  firstSpan.textContent = 0;
+  firstInnerP.appendChild(firstSpan);
+  innerDiv1.appendChild(firstInnerH3);
+  innerDiv1.appendChild(firstInnerP);
+
+  const innerDiv2 = document.createElement("div");
+  innerDiv2.classList.add("computer-score");
+  const secondInnerH3 = document.createElement("h3");
+  secondInnerH3.textContent = "Computer";
+  const secondInnerP = document.createElement("p");
+  secondInnerP.textContent = "Score: ";
+  const secondSpan = document.createElement("span");
+  secondSpan.textContent = 0;
+  secondInnerP.appendChild(secondSpan);
+  innerDiv2.appendChild(secondInnerH3);
+  innerDiv2.appendChild(secondInnerP);
+
+  outerDiv.appendChild(innerDiv1);
+  outerDiv.appendChild(innerDiv2);
+
+  selection.insertAdjacentElement("afterend", outerDiv);
+};
+
+selection.addEventListener("click", (e) => {
+  
+  let choice;
+  if (e.target.classList.contains("rock")) {
+    choice = 1;
+  } else if (e.target.classList.contains("paper")) {
+    choice = 2;
+  } else if (e.target.classList.contains("scissors")) {
+    choice = 3;
+  }
+  title.textContent = "GAME ON!";
+  round += 1;
+  instruction.textContent = `Round ${round}`;
+
+  if (!isClicked) {
+    createPlayArea();
+    createScoreboard();
+    isClicked = true;
+  }
+  const buttons = selection.querySelectorAll("li button");
+  [...buttons].forEach((button) => {
+    button.disabled = true;
+    setTimeout(() => (button.disabled = false), 5000);
+  });
+  let seconds = 3;
+  const countdown = setInterval(() => {
+    if (seconds <= 0) {
+      clearInterval(countdown);
+      document.querySelector(".timer h1").textContent = " ";
+      playRound(getHumanChoice(choice), getComputerChoice());
+    } else {
+      document.querySelector(".timer h1").textContent = `${seconds}`;
+      seconds -= 1;
+    }
+  }, 1000);
 });

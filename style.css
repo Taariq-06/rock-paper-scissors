@@ -15,7 +15,7 @@ body {
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    height: 100vh;
+    height: 75vh;
 }
 
 header {
@@ -67,8 +67,17 @@ header {
     color: #F1E2D1;
 }
 
+.timer {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    margin-left: 2rem;
+    color: #F1E2D1;
+}
+
 .selection {
     display: flex;
+    margin-right:5rem;
     list-style: none;
     gap: .5rem;
 }
@@ -110,4 +119,5 @@ header {
 .your-score p, 
 .computer-score p {
     font-weight: 500;
+    padding: .5rem 0rem;
 } 
