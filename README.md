@@ -1,14 +1,11 @@
 # rock-paper-scissors
 
-This is my first javaScript project in the Odin Project curriculum as part of Javascript module in the foundations course.
+After creating a rock-paper-scissors game only displayed in the console. I attempted to create a fully interactive game that takes place in the DOM!
 
-The challenge was to use my knowledge on functions and conditionals to build
-a realistic rock-paper-scissors game.
+This comes after learning the "DOM Manipulation and Events" module in the foundations course of the Odin Project curriculum.
 
-The program contains 4 functions, one to randomly select the computer's choice (getComputerChoice()), one to prompt for the user's choice (getHumanChoice), and a nested function that holds the function logic for playing the game(playRound()), inside the function that initiates the game (playGame()).
+The game contains an interactive ui where a user clicks on a choice to begin the game. The computer randomly makes its choice, and after a 3-second timer is displayed on the screen, both choices are revealed. A sub-heading announcing the result and instructing the user to click again for the next round. This continues for 5 rounds in total. In the end. The choices selection are removed from the dom, and a title appears announcing the game is over, with a subtitle below declaring the overall winner.
 
-The game consists of 5 rounds. It is played and displayed on the console of your web broweser, with a prompt pop-up on the screen to get the users choice. 
+This project taught me how to be creative. I ran into some problems with getting the game to continue after the timer. This is because the timer was built using async code (SetInterval). I also learnt how to effectively create and remove elements to and from the DOM.
 
-I attempted to add some logic for user validation. When a user types in invalid option. The humanChoice() function returns "Invalid choice. The game still plays on without stopping and takes up one round. If the user chooses a valid choice on the next round. The score updates until the 5 rounds finish. This means a round is wasted on an invalid choice. 
-
-In future, I plan to add logic which stops the game completely and asks the user to refresh the page if the very first round is an invalid choice. If the user's choice is invalid during the game after the first round, the user is re-prompted to choose again in the same round, thus, no round is wasted. We get a full game of five rounds of valid choices. But this is for the future...
+This application is not responsive, it is only fully functional on desktop and laptop devices. Also, the code is quite long, it is written in one script.js file. In future, I would like to seperate each function and import them into a single js file to make the project neater. When i become more proficient in animation, transitions, and sound. I would also like to improve the game using these tools. For now, the game functions the way it should.

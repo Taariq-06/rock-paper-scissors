@@ -29,63 +29,6 @@ const getHumanChoice = (getChoice) => {
   }
   return choice;
 };
-
-const playRound = (humanChoice, computerChoice) => {
-  const humanSelection = document.querySelector(".your-area p");
-  const computerSelection = document.querySelector(".computer-area p");
-
-  if (humanChoice === computerChoice) {
-    humanSelection.textContent = `${humanChoice}`;
-    computerSelection.textContent = `${computerChoice}`;
-    return `
-        STALEMATE!
-        Your Score: ${humanScore}
-        Computer Score: ${computerScore}
-        `;
-  }
-  if (humanChoice === "Paper" && computerChoice === "Rock") {
-    humanSelection.textContent = `${humanChoice}`;
-    computerSelection.textContent = `${computerChoice}`;
-    humanScore++;
-    return `
-        Paper beats Rock! You Win!
-        Your Score: ${humanScore}
-        Computer Score: ${computerScore}
-        `;
-  } else if (humanChoice === "Rock" && computerChoice === "Scissors") {
-    humanSelection.textContent = `${humanChoice}`;
-    computerSelection.textContent = `${computerChoice}`;
-    humanScore++;
-    return `
-        Rock beats Scissors! You Win!
-        Your Score: ${humanScore}
-        Computer Score: ${computerScore}
-        `;
-  } else if (humanChoice === "Scissors" && computerChoice === "Paper") {
-    humanSelection.textContent = `${humanChoice}`;
-    computerSelection.textContent = `${computerChoice}`;
-    humanScore++;
-    return `
-        Scissors beats Paper! You Win!
-        Your Score: ${humanScore}
-        Computer Score: ${computerScore}
-        `;
-  } else {
-    computerScore++;
-    return `
-        OH NO! It's ${
-          computerChoice === "Paper"
-            ? "Paper"
-            : computerChoice === "Rock"
-              ? "Rock"
-              : "Scissors"
-        }! You Lost!
-        Your Score: ${humanScore}
-        Computer Score: ${computerScore}
-        `;
-  }
-};
-
 const createPlayArea = () => {
   const outerDiv = document.createElement("div");
   outerDiv.classList.add("play-area");
@@ -154,9 +97,89 @@ const createScoreboard = () => {
 
   selection.insertAdjacentElement("afterend", outerDiv);
 };
+const endofGame = () => {
+  
+  title.textContent = "Game Over!";
+  selection.remove();
+  if (humanScore > computerScore) {
+    instruction.textContent = " You've won this battle! Refresh to play again.";
+  } else if (humanScore === computerScore) {
+    instruction.textContent =
+      "DRAW! There will be no champion today. Refresh to play again.";
+  } else {
+    instruction.textContent = "You've lost this battle. Refresh to play again.";
+  }
+};
+const playRound = (humanChoice, computerChoice) => {
+  const humanSelection = document.querySelector(".your-area p");
+  const computerSelection = document.querySelector(".computer-area p");
+  let userScore = document.querySelector(".your-score p span");
+  let opponentScore = document.querySelector(".computer-score p span");
+  if (humanChoice === computerChoice) {
+    humanSelection.textContent = `${humanChoice}`;
+    computerSelection.textContent = `${computerChoice}`;
+    userScore.textContent = `${humanScore}`;
+    opponentScore.textContent = `${computerScore}`;
+    if (round === 5) {
+      endofGame();
+    } else {
+      instruction.textContent = "STALEMATE! Lets go again";
+    }
+  } else if (humanChoice === "Paper" && computerChoice === "Rock") {
+    humanSelection.textContent = `${humanChoice}`;
+    computerSelection.textContent = `${computerChoice}`;
+    humanScore++;
+    userScore.textContent = `${humanScore}`;
+    opponentScore.textContent = `${computerScore}`;
+    if (round === 5) {
+      endofGame();
+    } else {
+      instruction.textContent = "You Win! Paper beats Rock. Lets go again.";
+    }
+  } else if (humanChoice === "Rock" && computerChoice === "Scissors") {
+    humanSelection.textContent = `${humanChoice}`;
+    computerSelection.textContent = `${computerChoice}`;
+    humanScore++;
+    userScore.textContent = `${humanScore}`;
+    opponentScore.textContent = `${computerScore}`;
+    if (round === 5) {
+      endofGame();
+    } else {
+      instruction.textContent = "You Win! Rock beats Scissors. Lets go again.";
+    }
+  } else if (humanChoice === "Scissors" && computerChoice === "Paper") {
+    humanSelection.textContent = `${humanChoice}`;
+    computerSelection.textContent = `${computerChoice}`;
+    humanScore++;
+    userScore.textContent = `${humanScore}`;
+    opponentScore.textContent = `${computerScore}`;
+    if (round === 5) {
+      endofGame();
+    } else {
+      instruction.textContent = "You Win! Scissors beats paper. Lets go again.";
+    }
+  } else {
+    humanSelection.textContent = `${humanChoice}`;
+    computerSelection.textContent = `${computerChoice}`;
+    computerScore++;
+    if (round === 5) {
+      endofGame();
+    } else {
+      instruction.textContent = `Oh No, It's ${
+        computerChoice === "Paper"
+          ? "Paper"
+          : computerChoice === "Rock"
+            ? "Rock"
+            : "Scissors"
+      }! You Lost! Lets go again.`;
+      userScore.textContent = `${humanScore}`;
+      opponentScore.textContent = `${computerScore}`;
+    }
+  }
+};
 
 selection.addEventListener("click", (e) => {
-  
+  if (!e.target.classList.contains("btn")) return;
   let choice;
   if (e.target.classList.contains("rock")) {
     choice = 1;
@@ -164,16 +187,24 @@ selection.addEventListener("click", (e) => {
     choice = 2;
   } else if (e.target.classList.contains("scissors")) {
     choice = 3;
+  } else {
+    console.log("nothing clicked");
   }
   title.textContent = "GAME ON!";
   round += 1;
-  instruction.textContent = `Round ${round}`;
+  if (round === 5) {
+    instruction.textContent = "FINAL ROUND!";
+  } else {
+    instruction.textContent = `Round ${round}`;
+  }
 
   if (!isClicked) {
     createPlayArea();
     createScoreboard();
     isClicked = true;
   }
+  document.querySelector(".computer-area p").textContent = "";
+  document.querySelector(".your-area p").textContent = "";
   const buttons = selection.querySelectorAll("li button");
   [...buttons].forEach((button) => {
     button.disabled = true;
