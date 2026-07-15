@@ -1,4 +1,5 @@
 # rock-paper-scissors
+https://taariq-06.github.io/rock-paper-scissors/
 
 After creating a rock-paper-scissors game only displayed in the console. I attempted to create a fully interactive game that takes place in the DOM!
 
