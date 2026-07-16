@@ -98,7 +98,6 @@ const createScoreboard = () => {
   selection.insertAdjacentElement("afterend", outerDiv);
 };
 const endofGame = () => {
-  
   title.textContent = "Game Over!";
   selection.remove();
   if (humanScore > computerScore) {
@@ -162,18 +161,12 @@ const playRound = (humanChoice, computerChoice) => {
     humanSelection.textContent = `${humanChoice}`;
     computerSelection.textContent = `${computerChoice}`;
     computerScore++;
+    userScore.textContent = `${humanScore}`;
+    opponentScore.textContent = `${computerScore}`;
     if (round === 5) {
       endofGame();
     } else {
-      instruction.textContent = `Oh No, It's ${
-        computerChoice === "Paper"
-          ? "Paper"
-          : computerChoice === "Rock"
-            ? "Rock"
-            : "Scissors"
-      }! You Lost! Lets go again.`;
-      userScore.textContent = `${humanScore}`;
-      opponentScore.textContent = `${computerScore}`;
+      instruction.textContent = `Oh No, It's ${computerChoice}! You Lost! Lets go again.`;
     }
   }
 };
@@ -187,8 +180,6 @@ selection.addEventListener("click", (e) => {
     choice = 2;
   } else if (e.target.classList.contains("scissors")) {
     choice = 3;
-  } else {
-    console.log("nothing clicked");
   }
   title.textContent = "GAME ON!";
   round += 1;
